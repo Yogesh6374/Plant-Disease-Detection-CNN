@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Plant Disease Detection & Advisory System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>PlantGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/scan"><i class="fas fa-microscope"></i> Scan Leaf</a></li>
+                <li><a href="/advisory"><i class="fas fa-robot"></i> ASAP Advisory</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-brain"></i> Powered by Deep Learning CNN
+            </div>
+            <h1>Plant Disease Detection<br><span class="gradient-text">& Agricultural Advisory</span></h1>
+            <p class="hero-subtitle">
+                Upload a plant leaf image and let our AI-powered system detect diseases instantly. 
+                Get personalized agricultural recommendations from our ASAP AI Advisory system.
+            </p>
+            <div class="hero-buttons">
+                <a href="/scan" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search"></i> Scan Your Leaf Now
+                </a>
+                <a href="/history" class="btn btn-outline btn-lg">
+                    <i class="fas fa-history"></i> View History
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">34</span>
+                    <span class="stat-label">Classes Detected</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">95%+</span>
+                    <span class="stat-label">Accuracy Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Crop Types</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="leaf-scanner">
+                <div class="scanner-ring"></div>
+                <div class="scanner-ring ring-2"></div>
+                <i class="fas fa-leaf scanner-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-seedling"></i> About the System</span>
+                <h2>AI-Powered Plant Health Monitoring</h2>
+                <p>Our system uses Convolutional Neural Networks (CNN) with MobileNetV2 transfer learning to analyze plant leaf images and provide accurate disease detection with agricultural advisory.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Image Upload</h3>
+                    <p>Upload a photo of your plant leaf. Supports JPG, PNG, and other formats up to 16MB.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>CNN Analysis</h3>
+                    <p>MobileNetV2 pretrained model with fine-tuning classifies 34 plant conditions across 10 crops.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>SQLite History</h3>
+                    <p>All scan results are saved to a SQLite database. Browse, review, and manage your history.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>ASAP AI Advisory</h3>
+                    <p>Receive recommendations for fertilizer, water, soil, climate, and pollution management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section workflow-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-cogs"></i> How It Works</span>
+                <h2>System Workflow</h2>
+                <p>A simple process from image upload to actionable recommendations</p>
+            </div>
+            <div class="workflow-timeline">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4><i class="fas fa-upload"></i> Upload Image</h4>
+                        <p>Take a photo of the affected plant leaf and upload it.</p>
+                    </div>
+                </div>
+                <div class="workflow-connector"><i class="fas fa-arrow-down"></i></div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4><i class="fas fa-crop-alt"></i> Image Preprocessing</h4>
+                        <p>Image is resized to 224×224, normalized, and prepared for CNN.</p>
+                    </div>
+                </div>
+                <div class="workflow-connector"><i class="fas fa-arrow-down"></i></div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4><i class="fas fa-brain"></i> MobileNetV2 CNN Model</h4>
+                        <p>Pretrained model classifies the leaf into one of 34 classes (healthy or diseased).</p>
+                    </div>
+                </div>
+                <div class="workflow-connector"><i class="fas fa-arrow-down"></i></div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4><i class="fas fa-robot"></i> ASAP AI Advisory</h4>
+                        <p>Generates agricultural recommendations based on detected disease.</p>
+                    </div>
+                </div>
+                <div class="workflow-connector"><i class="fas fa-arrow-down"></i></div>
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4><i class="fas fa-database"></i> Save to History</h4>
+                        <p>Results stored in SQLite database for future reference.</p>
+                    </div>
+                </div>
+                <div class="workflow-connector"><i class="fas fa-arrow-down"></i></div>
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4><i class="fas fa-chart-bar"></i> Display Results</h4>
+                        <p>Shows disease name, confidence score, and full advisory.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Crops -->
+    <section class="section crops-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-leaf"></i> Supported Crops</span>
+                <h2>10 Crops We Can Analyze</h2>
+            </div>
+            <div class="crops-grid">
+                <div class="crop-card"><i class="fas fa-apple-alt"></i><span>Apple</span></div>
+                <div class="crop-card"><i class="fas fa-seedling"></i><span>Cherry</span></div>
+                <div class="crop-card"><i class="fas fa-seedling"></i><span>Corn</span></div>
+                <div class="crop-card"><i class="fas fa-wine-glass-alt"></i><span>Grape</span></div>
+                <div class="crop-card"><i class="fas fa-circle"></i><span>Peach</span></div>
+                <div class="crop-card"><i class="fas fa-pepper-hot"></i><span>Pepper</span></div>
+                <div class="crop-card"><i class="fas fa-carrot"></i><span>Potato</span></div>
+                <div class="crop-card"><i class="fas fa-circle"></i><span>Squash</span></div>
+                <div class="crop-card"><i class="fas fa-lemon"></i><span>Strawberry</span></div>
+                <div class="crop-card"><i class="fas fa-pepper-hot"></i><span>Tomato</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Detect Plant Diseases?</h2>
+                <p>Upload your plant leaf image now and get instant AI-powered diagnosis.</p>
+                <a href="/scan" class="btn btn-primary btn-lg">
+                    <i class="fas fa-microscope"></i> Start Scanning Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-leaf"></i> PlantGuard AI</h3>
+                    <p>AI-powered plant disease detection and agricultural advisory system using deep learning CNN with SQLite history storage.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/scan">Scan Leaf</a></li>
+                        <li><a href="/advisory">ASAP Advisory</a></li>
+                        <li><a href="/history">History</a></li>
+                        <li><a href="/about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Technology</h4>
+                    <ul>
+                        <li>TensorFlow & Keras</li>
+                        <li>MobileNetV2 (Pretrained)</li>
+                        <li>Python Flask</li>
+                        <li>SQLite Database</li>
+                        <li>ASAP AI Advisory</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PlantGuard AI - Plant Disease Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

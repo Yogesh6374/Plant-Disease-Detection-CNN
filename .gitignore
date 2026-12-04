@@ -1,0 +1,36 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+plantenv/
+venv/
+.env/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# User uploads
+uploads/
+
+# Personal academic documents
+documents/
+*.docx
+*.pptx
+
+# Large backup files
+Downloads.zip
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

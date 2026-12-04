@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 ASAP AI Advisory - PlantGuard AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>PlantGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/scan"><i class="fas fa-microscope"></i> Scan Leaf</a></li>
+                <li><a href="/advisory" class="active"><i class="fas fa-robot"></i> ASAP Advisory</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Advisory Section -->
+    <section class="advisory-page-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-robot"></i> ASAP AI</span>
+                <h2>Agricultural Smart Advisory Platform</h2>
+                <p>Browse advisory recommendations for all 34 plant conditions across 10 crops</p>
+            </div>
+
+            <!-- Disease Selector -->
+            <div class="disease-selector">
+                <label for="diseaseSelect"><i class="fas fa-search"></i> Select a Disease:</label>
+                <select id="diseaseSelect" class="disease-dropdown">
+                    <option value="">-- Choose a disease --</option>
+                    {% for disease in diseases %}
+                    <option value="{{ disease }}">{{ disease }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Advisory Display -->
+            <div class="advisory-display" id="advisoryDisplay" style="display:none;">
+                <h3 id="selectedDiseaseName"></h3>
+                <div class="advisory-grid">
+                    <div class="advisory-card fertilizer-card">
+                        <div class="advisory-icon"><i class="fas fa-flask"></i></div>
+                        <h5>Fertilizer</h5>
+                        <p id="pageFertilizer"></p>
+                    </div>
+                    <div class="advisory-card water-card">
+                        <div class="advisory-icon"><i class="fas fa-tint"></i></div>
+                        <h5>Water Management</h5>
+                        <p id="pageWater"></p>
+                    </div>
+                    <div class="advisory-card soil-card">
+                        <div class="advisory-icon"><i class="fas fa-mountain"></i></div>
+                        <h5>Soil Condition</h5>
+                        <p id="pageSoil"></p>
+                    </div>
+                    <div class="advisory-card climate-card">
+                        <div class="advisory-icon"><i class="fas fa-cloud-sun"></i></div>
+                        <h5>Climate Precautions</h5>
+                        <p id="pageClimate"></p>
+                    </div>
+                    <div class="advisory-card pollution-card">
+                        <div class="advisory-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h5>Pollution Control</h5>
+                        <p id="pagePollution"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 PlantGuard AI - Plant Disease Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        document.getElementById('diseaseSelect')?.addEventListener('change', function() {
+            const disease = this.value;
+            if (!disease) {
+                document.getElementById('advisoryDisplay').style.display = 'none';
+                return;
+            }
+
+            fetch(`/api/advisory/${encodeURIComponent(disease)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.advisory) {
+                        document.getElementById('selectedDiseaseName').textContent = data.disease;
+                        document.getElementById('pageFertilizer').textContent = data.advisory.fertilizer;
+                        document.getElementById('pageWater').textContent = data.advisory.water;
+                        document.getElementById('pageSoil').textContent = data.advisory.soil;
+                        document.getElementById('pageClimate').textContent = data.advisory.climate;
+                        document.getElementById('pagePollution').textContent = data.advisory.pollution;
+                        document.getElementById('advisoryDisplay').style.display = 'block';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error fetching advisory:', err);
+                    alert('Error loading advisory. Please try again.');
+                });
+        });
+    </script>
+</body>
+</html>

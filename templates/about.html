@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ℹ️ About - PlantGuard AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>PlantGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/scan"><i class="fas fa-microscope"></i> Scan Leaf</a></li>
+                <li><a href="/advisory"><i class="fas fa-robot"></i> ASAP Advisory</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="/about" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Content -->
+    <section class="about-page-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-info-circle"></i> About</span>
+                <h2>About PlantGuard AI</h2>
+            </div>
+
+            <div class="about-content-grid">
+                <div class="about-card">
+                    <h3><i class="fas fa-bullseye"></i> Project Objective</h3>
+                    <p>This project implements a Plant Disease Detection and Agricultural Advisory System using Deep Learning (CNN). The system analyzes plant leaf images using a MobileNetV2 pretrained model to classify 34 conditions across 10 crops (healthy + diseased), with all scan results stored in a SQLite database for history browsing.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-microchip"></i> Technology Stack</h3>
+                    <div class="tech-stack-grid">
+                        <div class="tech-item"><i class="fab fa-python"></i> Python</div>
+                        <div class="tech-item"><i class="fas fa-server"></i> Flask</div>
+                        <div class="tech-item"><i class="fas fa-brain"></i> TensorFlow</div>
+                        <div class="tech-item"><i class="fas fa-network-wired"></i> MobileNetV2</div>
+                        <div class="tech-item"><i class="fas fa-database"></i> SQLite</div>
+                        <div class="tech-item"><i class="fas fa-image"></i> OpenCV</div>
+                        <div class="tech-item"><i class="fas fa-calculator"></i> NumPy</div>
+                        <div class="tech-item"><i class="fab fa-html5"></i> HTML5</div>
+                        <div class="tech-item"><i class="fab fa-css3-alt"></i> CSS3</div>
+                        <div class="tech-item"><i class="fab fa-js-square"></i> JavaScript</div>
+                    </div>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-sitemap"></i> CNN Model Architecture</h3>
+                    <p>The system uses MobileNetV2 pretrained on ImageNet with transfer learning:</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check"></i> <strong>Base Model:</strong> MobileNetV2 (ImageNet weights) - 155 layers frozen initially</li>
+                        <li><i class="fas fa-check"></i> <strong>Classification Head:</strong> GlobalAvgPool → Dense(512) → Dropout → Dense(256) → Dense(34, softmax)</li>
+                        <li><i class="fas fa-check"></i> <strong>Fine-tuning:</strong> Last 30 layers unfrozen for domain-specific learning</li>
+                        <li><i class="fas fa-check"></i> <strong>Input:</strong> 224×224 RGB images, normalized to [0,1]</li>
+                        <li><i class="fas fa-check"></i> <strong>Output:</strong> 34 classes (10 healthy + 24 diseased) across 10 crops</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-leaf"></i> Supported Crops (10)</h3>
+                    <p>The model can identify diseases and healthy conditions for:</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-apple-alt"></i> <strong>Apple:</strong> Scab, Black Rot, Cedar Rust, Healthy</li>
+                        <li><i class="fas fa-seedling"></i> <strong>Cherry:</strong> Powdery Mildew, Healthy</li>
+                        <li><i class="fas fa-seedling"></i> <strong>Corn:</strong> Cercospora, Common Rust, Northern Leaf Blight, Healthy</li>
+                        <li><i class="fas fa-wine-glass-alt"></i> <strong>Grape:</strong> Black Rot, Esca, Leaf Blight, Healthy</li>
+                        <li><i class="fas fa-circle"></i> <strong>Peach:</strong> Bacterial Spot, Healthy</li>
+                        <li><i class="fas fa-pepper-hot"></i> <strong>Pepper Bell:</strong> Bacterial Spot, Healthy</li>
+                        <li><i class="fas fa-carrot"></i> <strong>Potato:</strong> Early Blight, Late Blight, Healthy</li>
+                        <li><i class="fas fa-circle"></i> <strong>Squash:</strong> Powdery Mildew</li>
+                        <li><i class="fas fa-lemon"></i> <strong>Strawberry:</strong> Leaf Scorch, Healthy</li>
+                        <li><i class="fas fa-pepper-hot"></i> <strong>Tomato:</strong> 9 diseases + Healthy</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-database"></i> SQLite History Storage</h3>
+                    <p>All scan results are automatically saved to a local SQLite database (<code>history.db</code>). Features include:</p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check"></i> Automatic storage of every scan result</li>
+                        <li><i class="fas fa-check"></i> Browse all past scans with images, dates, and results</li>
+                        <li><i class="fas fa-check"></i> View detailed results including full advisory</li>
+                        <li><i class="fas fa-check"></i> Delete individual records or clear all history</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fas fa-folder-open"></i> Project Structure</h3>
+                    <pre class="code-block">
+plant_disease_project/
+├── app.py                    # Flask app + SQLite history
+├── requirements.txt          # Python dependencies
+├── history.db                # SQLite database (auto-created)
+├── models/
+│   ├── plant_disease_model.h5  # Trained CNN model
+│   └── class_indices.json      # Class mapping
+├── advisory/
+│   ├── __init__.py
+│   └── advisory_rules.py     # ASAP AI rules (34 classes)
+├── static/
+│   ├── style.css             # Stylesheet
+│   └── script.js             # Frontend logic
+├── templates/
+│   ├── index.html            # Home page
+│   ├── scan.html             # Scan/predict page
+│   ├── history.html          # Scan history page
+│   ├── advisory.html         # Advisory page
+│   └── about.html            # About page
+├── uploads/                  # Uploaded images
+└── train_model.py            # Model training script</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 PlantGuard AI - Plant Disease Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

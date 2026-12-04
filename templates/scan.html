@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔬 Scan Leaf - PlantGuard AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>PlantGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/scan" class="active"><i class="fas fa-microscope"></i> Scan Leaf</a></li>
+                <li><a href="/advisory"><i class="fas fa-robot"></i> ASAP Advisory</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scan Section -->
+    <section class="scan-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-microscope"></i> Disease Detection</span>
+                <h2>Scan Your Plant Leaf</h2>
+                <p>Upload an image of the affected plant leaf for AI-powered disease detection</p>
+            </div>
+
+            <div class="scan-layout">
+                <!-- Upload Area -->
+                <div class="upload-panel">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content" id="uploadContent">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Drop your leaf image here</h3>
+                            <p>or click to browse files</p>
+                            <span class="upload-formats">Supports: JPG, PNG, GIF, BMP, WebP (Max 16MB)</span>
+                        </div>
+                        <img id="imagePreview" class="image-preview" style="display:none;" alt="Preview">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    
+                    <div class="upload-actions">
+                        <button class="btn btn-secondary" id="clearBtn" style="display:none;">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                        <button class="btn btn-primary btn-lg" id="detectBtn" disabled>
+                            <i class="fas fa-search"></i> Detect Disease
+                        </button>
+                    </div>
+
+                    <!-- History link -->
+                    <div style="text-align:center; margin-top:12px;">
+                        <a href="/history" class="btn btn-secondary" style="font-size:0.85rem;">
+                            <i class="fas fa-history"></i> View Scan History
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div class="results-panel" id="resultsPanel" style="display:none;">
+                    <div class="result-header">
+                        <h3><i class="fas fa-clipboard-check"></i> Detection Results</h3>
+                    </div>
+
+                    <!-- Loading -->
+                    <div class="loading-spinner" id="loadingSpinner" style="display:none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing leaf image...</p>
+                        <div class="loading-steps">
+                            <div class="loading-step" id="step1"><i class="fas fa-image"></i> Preprocessing image...</div>
+                            <div class="loading-step" id="step2"><i class="fas fa-brain"></i> Running MobileNetV2 CNN...</div>
+                            <div class="loading-step" id="step3"><i class="fas fa-virus"></i> Classifying disease...</div>
+                            <div class="loading-step" id="step4"><i class="fas fa-robot"></i> Generating advisory...</div>
+                        </div>
+                    </div>
+
+                    <!-- Results Content -->
+                    <div class="results-content" id="resultsContent" style="display:none;">
+                        <!-- Status Card -->
+                        <div class="result-card status-card" id="statusCard">
+                            <div class="status-icon" id="statusIcon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="status-info">
+                                <span class="status-label">Plant Status</span>
+                                <span class="status-value" id="statusValue">Healthy</span>
+                            </div>
+                            <div class="confidence-badge" id="confidenceBadge">
+                                <span id="confidenceValue">95%</span>
+                                <span class="confidence-label">Confidence</span>
+                            </div>
+                        </div>
+
+                        <!-- Disease Info -->
+                        <div class="result-card disease-card" id="diseaseCard" style="display:none;">
+                            <h4><i class="fas fa-virus"></i> Detected Disease</h4>
+                            <div class="disease-name" id="diseaseName"></div>
+                            <div class="disease-confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                                <span id="diseaseConfidence">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Saved to History Notice -->
+                        <div class="history-saved-notice" id="historySaved" style="display:none;">
+                            <i class="fas fa-database"></i>
+                            <span>Result saved to <a href="/history">scan history</a></span>
+                        </div>
+
+                        <!-- Advisory Section -->
+                        <div class="advisory-section" id="advisorySection" style="display:none;">
+                            <h4><i class="fas fa-robot"></i> ASAP AI Agricultural Advisory</h4>
+                            <div class="advisory-grid">
+                                <div class="advisory-card fertilizer-card">
+                                    <div class="advisory-icon"><i class="fas fa-flask"></i></div>
+                                    <h5>Fertilizer</h5>
+                                    <p id="advFertilizer"></p>
+                                </div>
+                                <div class="advisory-card water-card">
+                                    <div class="advisory-icon"><i class="fas fa-tint"></i></div>
+                                    <h5>Water Management</h5>
+                                    <p id="advWater"></p>
+                                </div>
+                                <div class="advisory-card soil-card">
+                                    <div class="advisory-icon"><i class="fas fa-mountain"></i></div>
+                                    <h5>Soil Condition</h5>
+                                    <p id="advSoil"></p>
+                                </div>
+                                <div class="advisory-card climate-card">
+                                    <div class="advisory-icon"><i class="fas fa-cloud-sun"></i></div>
+                                    <h5>Climate Precautions</h5>
+                                    <p id="advClimate"></p>
+                                </div>
+                                <div class="advisory-card pollution-card">
+                                    <div class="advisory-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <h5>Pollution Control</h5>
+                                    <p id="advPollution"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 PlantGuard AI - Plant Disease Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

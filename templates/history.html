@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 Scan History - PlantGuard AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>PlantGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/scan"><i class="fas fa-microscope"></i> Scan Leaf</a></li>
+                <li><a href="/advisory"><i class="fas fa-robot"></i> ASAP Advisory</a></li>
+                <li><a href="/history" class="active"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- History Section -->
+    <section class="history-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-history"></i> Scan History</span>
+                <h2>Browsing History</h2>
+                <p>View all your previous plant disease scans stored in the database</p>
+            </div>
+
+            <!-- History Controls -->
+            <div class="history-controls">
+                <div class="history-stats">
+                    <span id="historyCount"><i class="fas fa-database"></i> Loading...</span>
+                </div>
+                <div class="history-actions">
+                    <button class="btn btn-secondary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-danger" id="clearAllBtn">
+                        <i class="fas fa-trash-alt"></i> Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Table -->
+            <div class="history-table-container">
+                <table class="history-table" id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Image</th>
+                            <th>Status</th>
+                            <th>Disease / Plant</th>
+                            <th>Confidence</th>
+                            <th>Date & Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                <i class="fas fa-spinner fa-spin"></i> Loading history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="history-empty" id="historyEmpty" style="display:none;">
+                <i class="fas fa-inbox"></i>
+                <h3>No Scan History</h3>
+                <p>You haven't scanned any leaves yet. Start by scanning a plant leaf!</p>
+                <a href="/scan" class="btn btn-primary">
+                    <i class="fas fa-microscope"></i> Scan Your First Leaf
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="detailModal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-check"></i> Scan Details</h3>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 PlantGuard AI - Plant Disease Detection System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // ===================== HISTORY PAGE LOGIC =====================
+        
+        let historyData = [];
+
+        function loadHistory() {
+            fetch('/api/history')
+                .then(res => res.json())
+                .then(data => {
+                    historyData = data.history || [];
+                    renderHistory();
+                })
+                .catch(err => {
+                    console.error('Error loading history:', err);
+                    document.getElementById('historyBody').innerHTML = 
+                        '<tr><td colspan="7" class="empty-state"><i class="fas fa-exclamation-triangle"></i> Error loading history</td></tr>';
+                });
+        }
+
+        function renderHistory() {
+            const tbody = document.getElementById('historyBody');
+            const emptyState = document.getElementById('historyEmpty');
+            const table = document.getElementById('historyTable');
+            const countEl = document.getElementById('historyCount');
+
+            countEl.innerHTML = `<i class="fas fa-database"></i> ${historyData.length} scan${historyData.length !== 1 ? 's' : ''} in database`;
+
+            if (historyData.length === 0) {
+                table.style.display = 'none';
+                emptyState.style.display = 'flex';
+                return;
+            }
+
+            table.style.display = 'table';
+            emptyState.style.display = 'none';
+
+            tbody.innerHTML = historyData.map((item, index) => {
+                const statusClass = item.status === 'Healthy' ? 'status-healthy' : 'status-diseased';
+                const statusIcon = item.status === 'Healthy' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+                const date = new Date(item.scanned_at);
+                const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                const timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>
+                            <img src="/uploads/${item.filename}" class="history-thumb" 
+                                 alt="Scan" onerror="this.src='/static/placeholder.png'">
+                        </td>
+                        <td>
+                            <span class="status-badge ${statusClass}">
+                                <i class="fas ${statusIcon}"></i> ${item.status}
+                            </span>
+                        </td>
+                        <td><strong>${item.disease || '-'}</strong></td>
+                        <td>${item.confidence}%</td>
+                        <td>
+                            <div class="date-cell">${dateStr}</div>
+                            <div class="time-cell">${timeStr}</div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon btn-view" onclick="viewDetails(${item.id})" title="View Details">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-delete" onclick="deleteRecord(${item.id})" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function viewDetails(id) {
+            const item = historyData.find(h => h.id === id);
+            if (!item) return;
+
+            const modal = document.getElementById('detailModal');
+            const body = document.getElementById('modalBody');
+
+            let advisoryHTML = '';
+            if (item.advisory && item.advisory.fertilizer) {
+                advisoryHTML = `
+                    <div class="modal-advisory">
+                        <h4><i class="fas fa-robot"></i> ASAP AI Advisory</h4>
+                        <div class="advisory-grid">
+                            <div class="advisory-card fertilizer-card">
+                                <div class="advisory-icon"><i class="fas fa-flask"></i></div>
+                                <h5>Fertilizer</h5>
+                                <p>${item.advisory.fertilizer}</p>
+                            </div>
+                            <div class="advisory-card water-card">
+                                <div class="advisory-icon"><i class="fas fa-tint"></i></div>
+                                <h5>Water</h5>
+                                <p>${item.advisory.water}</p>
+                            </div>
+                            <div class="advisory-card soil-card">
+                                <div class="advisory-icon"><i class="fas fa-mountain"></i></div>
+                                <h5>Soil</h5>
+                                <p>${item.advisory.soil}</p>
+                            </div>
+                            <div class="advisory-card climate-card">
+                                <div class="advisory-icon"><i class="fas fa-cloud-sun"></i></div>
+                                <h5>Climate</h5>
+                                <p>${item.advisory.climate}</p>
+                            </div>
+                            <div class="advisory-card pollution-card">
+                                <div class="advisory-icon"><i class="fas fa-shield-alt"></i></div>
+                                <h5>Pollution</h5>
+                                <p>${item.advisory.pollution}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            body.innerHTML = `
+                <div class="modal-detail-grid">
+                    <div class="modal-image">
+                        <img src="/uploads/${item.filename}" alt="Scanned leaf" onerror="this.src='/static/placeholder.png'">
+                    </div>
+                    <div class="modal-info">
+                        <div class="result-card status-card ${item.status.toLowerCase()}">
+                            <div class="status-icon">
+                                <i class="fas ${item.status === 'Healthy' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i>
+                            </div>
+                            <div class="status-info">
+                                <span class="status-label">Plant Status</span>
+                                <span class="status-value">${item.status}</span>
+                            </div>
+                            <div class="confidence-badge">
+                                <span>${item.confidence}%</span>
+                                <span class="confidence-label">Confidence</span>
+                            </div>
+                        </div>
+                        ${item.disease ? `
+                            <div class="modal-disease-info">
+                                <strong>Detection:</strong> ${item.disease}
+                                ${item.disease_confidence ? `<br><strong>Disease Confidence:</strong> ${item.disease_confidence}%` : ''}
+                            </div>
+                        ` : ''}
+                        <div class="modal-meta">
+                            <span><i class="fas fa-clock"></i> ${new Date(item.scanned_at).toLocaleString()}</span>
+                            <span><i class="fas fa-file-image"></i> ${item.filename}</span>
+                        </div>
+                    </div>
+                </div>
+                ${advisoryHTML}
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function deleteRecord(id) {
+            if (!confirm('Delete this scan record?')) return;
+
+            fetch(`/api/history/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        loadHistory();
+                    }
+                })
+                .catch(err => console.error('Delete error:', err));
+        }
+
+        // Clear all
+        document.getElementById('clearAllBtn')?.addEventListener('click', function() {
+            if (!confirm('Delete ALL scan history? This cannot be undone.')) return;
+
+            fetch('/api/history/clear', { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        loadHistory();
+                    }
+                })
+                .catch(err => console.error('Clear error:', err));
+        });
+
+        // Refresh
+        document.getElementById('refreshBtn')?.addEventListener('click', loadHistory);
+
+        // Modal close
+        document.getElementById('modalClose')?.addEventListener('click', function() {
+            document.getElementById('detailModal').style.display = 'none';
+        });
+
+        document.getElementById('detailModal')?.addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+
+        // Load on page ready
+        document.addEventListener('DOMContentLoaded', loadHistory);
+    </script>
+</body>
+</html>
